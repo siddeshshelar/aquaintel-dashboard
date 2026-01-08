@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>AquaIntel | Flood Intelligence Platform</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>AquaIntel</h1>
+    <p>Enterprise Flood Forecast & Evacuation Intelligence</p>
+    <button id="modeToggle">🌙 Dark Mode</button>
+</header>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside>
+        <h3>Scenario Simulator</h3>
+
+        <label>Rainfall</label>
+        <select id="rainfall">
+            <option value="low">Moderate</option>
+            <option value="medium">Heavy</option>
+            <option value="high">Extreme</option>
+        </select>
+
+        <label>Dam Release</label>
+        <select id="dam">
+            <option value="normal">Normal</option>
+            <option value="warning">Warning</option>
+            <option value="emergency">Emergency</option>
+        </select>
+
+        <button onclick="applyScenario()">Apply Scenario</button>
+
+        <h3>Layers</h3>
+        <label><input type="checkbox" checked onchange="toggleLayer('flood')"> Flood Zones</label>
+        <label><input type="checkbox" checked onchange="toggleLayer('shelter')"> Shelters</label>
+        <label><input type="checkbox" checked onchange="toggleLayer('route')"> Evacuation Route</label>
+        <label><input type="checkbox" checked onchange="toggleLayer('lidar')"> Low-Lying Areas</label>
+
+        <button class="play" onclick="playTimeline()">▶ Play Timeline</button>
+    </aside>
+
+    <!-- Main -->
+    <main>
+        <div class="cards">
+            <div class="card danger">⚠ Risk<br><b id="risk">HIGH ↑</b></div>
+            <div class="card info">🌧 Rainfall<br><b id="rain">120 mm ↑</b></div>
+            <div class="card safe">👥 Population<br><b>2,000</b></div>
+            <div class="card analytics">
+                📊 Analytics<br>
+                Damage: ₹15 Cr<br>
+                Roads: 8<br>
+                Inundation: 4 hrs
+            </div>
+        </div>
+
+        <div id="map"></div>
+    </main>
+
+</div>
+
+<div id="alertBox"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

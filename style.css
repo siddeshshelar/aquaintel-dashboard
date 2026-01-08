@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f6f8;
+    color: #111;
+}
+
+/* Dark mode */
+.dark {
+    background: #121212;
+    color: #eee;
+}
+
+/* Header */
+header {
+    background: #0a2540;
+    color: white;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+header p {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+#modeToggle {
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+/* Dashboard layout */
+.dashboard {
+    display: flex;
+    height: calc(100vh - 70px);
+}
+
+/* Sidebar */
+aside {
+    width: 260px;
+    background: #ffffff;
+    padding: 15px;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+}
+
+.dark aside {
+    background: #1e1e1e;
+}
+
+aside h3 {
+    margin-top: 10px;
+}
+
+aside label {
+    display: block;
+    margin: 6px 0;
+    font-size: 0.9rem;
+}
+
+aside select,
+aside button {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px;
+}
+
+.play {
+    background: #0077b6;
+    color: white;
+    border: none;
+}
+
+/* Main area */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* KPI Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 10px;
+}
+
+.card {
+    padding: 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.danger { background: #d90429; }
+.info { background: #0077b6; }
+.safe { background: #2a9d8f; }
+.analytics { background: #6c757d; }
+
+/* Map */
+#map {
+    flex: 1;
+}
+
+/* Alert */
+#alertBox {
+    position: absolute;
+    bottom: 20px;
+    left: 300px;
+    padding: 12px;
+    border-radius: 6px;
+    display: none;
+    color: white;
+    z-index: 999;
+}
+
+/* ========================= */
+/* 📱 MOBILE RESPONSIVE RULES */
+/* ========================= */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        flex-direction: column;
+        height: auto;
+    }
+
+    aside {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+    }
+
+    main {
+        height: auto;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #map {
+        height: 60vh;
+    }
+
+    #alertBox {
+        left: 20px;
+        right: 20px;
+    }
+}
+
+/* 📱 EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+
+    header {
+        text-align: center;
+        gap: 6px;
+    }
+
+    header h1 {
+        font-size: 1rem;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    aside label,
+    aside button {
+        font-size: 0.85rem;
+    }
+
+    #map {
+        height: 55vh;
+    }
+}
